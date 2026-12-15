@@ -5,9 +5,58 @@ import { ArrowLeft, Calendar, Clock } from "lucide-react";
 import { blogs } from "@/features/data/blogs-data";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import type { Metadata } from "next";
+import JsonLd from "@/registry/json-ld";
+import { SITE_INFO } from "@/features/data/site";
 
 export function generateStaticParams() {
   return blogs.map((blog) => ({ slug: blog.slug }));
+}
+
+export const dynamicParams = false;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const blog = blogs.find((b) => b.slug === slug);
+  if (!blog) return {};
+
+  const url = `/blog/${blog.slug}`;
+  const published = toIsoDate(blog.date);
+
+  return {
+    title: blog.title,
+    description: blog.description,
+    keywords: blog.tags,
+    authors: [{ name: blog.author || SITE_INFO.name, url: SITE_INFO.url }],
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      url,
+      title: blog.title,
+      description: blog.description,
+      siteName: SITE_INFO.name,
+      publishedTime: published,
+      authors: [blog.author || SITE_INFO.name],
+      tags: blog.tags,
+      images: [{ url: blog.image, alt: blog.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: blog.title,
+      description: blog.description,
+      creator: SITE_INFO.twitterHandle,
+      images: [blog.image],
+    },
+  };
+}
+
+function toIsoDate(value: string) {
+  const date = new Date(value);
+  return isNaN(date.getTime()) ? undefined : date.toISOString();
 }
 
 export default async function BlogPage({
@@ -22,8 +71,27 @@ export default async function BlogPage({
     notFound();
   }
 
+  const articleData = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: blog.title,
+    description: blog.description,
+    image: blog.image,
+    datePublished: toIsoDate(blog.date),
+    keywords: blog.tags.join(", "),
+    url: `${SITE_INFO.url}/blog/${blog.slug}`,
+    mainEntityOfPage: `${SITE_INFO.url}/blog/${blog.slug}`,
+    author: {
+      "@type": "Person",
+      "@id": `${SITE_INFO.url}/#person`,
+      name: blog.author || SITE_INFO.name,
+      url: SITE_INFO.url,
+    },
+  };
+
   return (
-    <article className="py-4 sm:py-6">
+    <article className="mx-auto max-w-3xl py-8 sm:py-12">
+      <JsonLd data={articleData} />
       {/* Back Button */}
       <Link
         href="/#blogs"

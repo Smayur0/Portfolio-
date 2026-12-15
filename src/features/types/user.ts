@@ -7,6 +7,10 @@ export type User = {
   gender: string;
   /** e.g. "he/him", "she/her", "they/them" */
   pronouns?: string;
+  /** Profile photo served from /public, e.g. "/profile.jpg" */
+  avatar: string;
+  /** Résumé link: a Google Drive share link or a file in /public. Empty hides the button. */
+  resumeUrl: string;
   bio: string;
   techStack: string[];
   /** GitHub username for profile links and data fetching */

@@ -20,10 +20,10 @@ const SkillsIcons = ({ icons }: Props) => {
 
   return (
     <div className="mt-4">
-      {ImagesForIcons.map(({ icon, label }, index) => (
+      {ImagesForIcons.filter(({ icon }) => icon).map(({ icon, label }, index) => (
         <Tooltip key={index}>
           <TooltipTrigger className="mr-2 inline-block">
-            <img src={icon} alt="" className="h-7 w-7" />
+            <img src={icon} alt={label} className="h-7 w-7" />
           </TooltipTrigger>
           <TooltipContent>
             <p className="text-sm font-semibold">{label}</p>

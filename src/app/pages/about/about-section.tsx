@@ -1,32 +1,32 @@
+import Image from "next/image";
 import GithubChart from "./compo/github-chart";
-import { UserRound } from "lucide-react";
 import SectionHeader from "../../../registry/section-header";
-import SkillsIcons from "../../../registry/skills-icons";
 import { user } from "@/features/data/user";
 
 const AboutSection = () => {
   return (
     <section
       id="about"
-      className="mt-2 scroll-mt-24 sm:mt-3 sm:scroll-mt-28 md:mt-4 lg:mt-6"
+      className="border-border border-t py-14 md:py-20"
     >
-      <SectionHeader
-        icon={<UserRound className="size-4 sm:size-5" />}
-        label="About Me"
-      />
+      <SectionHeader label="About" title="A bit more about me" />
 
-      <div className="mb-6 flex flex-col gap-6 sm:flex-row sm:items-start">
+      <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-start md:gap-10">
         {/* Photo */}
         <div className="shrink-0">
-          <img
-            src="/IMG-4.png"
-            alt="Mayur Shelke"
-            className="h-40 w-40 rounded-xl object-cover sm:h-44 sm:w-44 md:h-48 md:w-48"
-          />
+          <div className="bg-muted relative h-40 w-40 overflow-hidden rounded-2xl sm:h-44 sm:w-44 md:h-52 md:w-52">
+            <Image
+              src={user.avatar}
+              alt={`Portrait of ${user.userName}`}
+              fill
+              sizes="(min-width: 768px) 208px, 176px"
+              className="object-cover object-[center_15%]"
+            />
+          </div>
         </div>
 
-        {/* Bio + Skills */}
-        <div className="flex flex-col gap-4">
+        {/* Bio */}
+        <div className="flex min-w-0 flex-col gap-4">
           <div>
             <h2 className="text-foreground mb-2 text-xl font-bold sm:text-2xl">
               {user.userName}
@@ -36,12 +36,6 @@ const AboutSection = () => {
             </p>
           </div>
 
-          <div>
-            <p className="text-muted-foreground mb-2 text-xs font-semibold uppercase tracking-wide">
-              Tech Stack
-            </p>
-            <SkillsIcons icons={user.techStack} />
-          </div>
         </div>
       </div>
 
