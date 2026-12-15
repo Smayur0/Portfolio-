@@ -2,9 +2,9 @@ import { Project } from "../types/project";
 
 export const projects: Project[] = [
   {
-    title: "Personal Tracker",
+    title: "_space",
     description:
-      "A simple PWA built as a personal space to keep everyday life organised in one place. Built with Next.js, it brings together money tracking, EMI tracking, event tracking and scheduling, along with several other utilities — installable on any device and designed for quick, distraction-free daily use.",
+      "A personal space where you can manage your everyday life in one place — track expenses, write down notes, and keep an eye on upcoming events and daily habits. Built with Next.js as an installable PWA, it works on any device and is designed for quick, distraction-free daily use.",
     image: "/projects/PersonalTracker.svg",
     githubUrl: "https://github.com/Smayur0/personal-tracker",
     deployedUrl: "https://personal-tracker-eight-virid.vercel.app/",

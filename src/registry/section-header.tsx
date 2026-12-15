@@ -1,19 +1,21 @@
-import { ReactNode } from "react";
-
 type SectionHeaderProps = {
-  icon: ReactNode;
+  /** Small uppercase eyebrow, e.g. "Experience" */
   label: string;
+  /** Optional larger heading under the eyebrow */
+  title?: string;
 };
 
-const SectionHeader = ({ icon, label }: SectionHeaderProps) => {
+const SectionHeader = ({ label, title }: SectionHeaderProps) => {
   return (
-    <div className="mb-4 flex items-center gap-2 sm:mb-5 sm:gap-3 md:mb-6">
-      <div className="bg-primary/10 text-primary flex size-8 items-center justify-center rounded-lg sm:size-9 md:size-10">
-        {icon}
-      </div>
-      <h2 className="text-foreground text-lg font-bold sm:text-xl md:text-2xl lg:text-3xl">
+    <div className="mb-8 md:mb-10">
+      <h2 className="font-display text-muted-foreground text-sm font-semibold tracking-[0.12em] uppercase">
         {label}
       </h2>
+      {title && (
+        <p className="font-display text-foreground mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+          {title}
+        </p>
+      )}
     </div>
   );
 };

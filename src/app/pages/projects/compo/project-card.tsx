@@ -1,4 +1,4 @@
-import { Globe, Github } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import React from "react";
 import { Project } from "@/features/types/project";
@@ -14,78 +14,60 @@ const ProjectCard: React.FC<Project> = ({
   isDeployed,
 }) => {
   return (
-    <div className="border-border bg-card group flex flex-col overflow-hidden rounded-xl border transition-all duration-300 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5">
-      {/* Project Image */}
-      <div className="relative h-48 w-full overflow-hidden sm:h-52 md:h-56">
+    <article className="border-border bg-card group hover:border-primary/40 flex flex-col overflow-hidden rounded-2xl border transition-all duration-300 hover:shadow-lg hover:shadow-black/5">
+      <div className="bg-muted relative aspect-video w-full overflow-hidden">
         <Image
           src={image}
-          alt={title}
+          alt={`${title} screenshot`}
           fill
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          sizes="(min-width: 640px) 50vw, 100vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
-        {/* Status badge on image */}
-        <div className="absolute top-3 right-3">
-          {isDeployed ? (
-            <span className="inline-flex items-center rounded-full bg-green-500/90 px-2.5 py-1 text-xs font-medium text-white shadow-sm backdrop-blur-sm">
-              <span className="mr-1.5 size-1.5 rounded-full bg-white opacity-80" />
-              Live
-            </span>
-          ) : (
-            <span className="inline-flex items-center rounded-full bg-amber-500/90 px-2.5 py-1 text-xs font-medium text-white shadow-sm backdrop-blur-sm">
-              <span className="mr-1.5 size-1.5 rounded-full bg-white opacity-80" />
-              In Progress
-            </span>
-          )}
-        </div>
       </div>
 
-      {/* Card Content */}
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
-        {/* Header with Title and Icons */}
-        <div className="mb-2 flex items-start justify-between gap-3">
-          <h3 className="text-foreground flex-1 text-base font-semibold leading-snug sm:text-lg">
+      <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="text-foreground text-lg leading-snug font-semibold">
             {title}
           </h3>
-          <div className="flex shrink-0 items-center gap-1.5">
-            {githubUrl && (
-              <a
-                href={githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-foreground hover:bg-muted flex size-8 items-center justify-center rounded-lg transition-colors"
-                aria-label="View on GitHub"
-              >
-                <Github className="size-4" />
-              </a>
-            )}
-            {deployedUrl && (
-              <a
-                href={deployedUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-foreground hover:bg-muted flex size-8 items-center justify-center rounded-lg transition-colors"
-                aria-label="Visit deployed site"
-              >
-                <Globe className="size-4" />
-              </a>
-            )}
-          </div>
+          <span className="border-border text-muted-foreground inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs">
+            <span
+              className={`size-1.5 rounded-full ${isDeployed ? "bg-green-500" : "bg-amber-500"}`}
+            />
+            {isDeployed ? "Live" : "In progress"}
+          </span>
         </div>
 
-        {/* Description */}
-        <p className="text-muted-foreground mb-4 text-sm leading-relaxed">
+        <p className="text-muted-foreground line-clamp-3 text-sm leading-relaxed">
           {description}
         </p>
 
-        {/* Technologies */}
-        <div className="mt-auto">
-          <p className="text-muted-foreground mb-1.5 text-xs font-semibold uppercase tracking-wide">
-            Stack
-          </p>
-          <SkillsIcons icons={technologies} />
+        <SkillsIcons icons={technologies} />
+
+        <div className="mt-auto flex gap-5 pt-2 text-sm font-medium">
+          {isDeployed && deployedUrl && (
+            <a
+              href={deployedUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary inline-flex min-h-10 items-center gap-1 hover:underline"
+            >
+              Live site <ArrowUpRight className="size-4" />
+            </a>
+          )}
+          {githubUrl && (
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-foreground inline-flex min-h-10 items-center gap-1 hover:underline"
+            >
+              Source <ArrowUpRight className="size-4" />
+            </a>
+          )}
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 
