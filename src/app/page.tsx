@@ -8,38 +8,12 @@ import TechStackSection from "./pages/tech-stack/tech-stack-section";
 import ContactSection from "./pages/contact/contact-section";
 import JsonLd from "@/registry/json-ld";
 import { SITE_INFO } from "@/features/data/site";
-import { user } from "@/features/data/user";
-
-const personId = `${SITE_INFO.url}/#person`;
+import { personId, personSchema } from "@/features/data/person-schema";
 
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Person",
-      "@id": personId,
-      name: user.userName,
-      givenName: user.firstName,
-      familyName: user.lastName,
-      alternateName: user.gitUser,
-      url: SITE_INFO.url,
-      image: `${SITE_INFO.url}${user.avatar}`,
-      jobTitle: SITE_INFO.role,
-      description: SITE_INFO.description,
-      email: `mailto:${user.email}`,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Pune",
-        addressRegion: "Maharashtra",
-        addressCountry: "IN",
-      },
-      worksFor: user.jobs[0] && {
-        "@type": "Organization",
-        name: user.jobs[0].company,
-      },
-      knowsAbout: user.techStack,
-      sameAs: Object.values(user.socials),
-    },
+    personSchema,
     {
       "@type": "WebSite",
       "@id": `${SITE_INFO.url}/#website`,

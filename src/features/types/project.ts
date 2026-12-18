@@ -11,6 +11,6 @@ export type Project = {
   deployedUrl?: string;
   /** Array of technologies used */
   technologies: string[];
-  /** Whether the project is deployed */
+  /** true shows "Live" with the site link; false shows "Finished" */
   isDeployed: boolean;
 };

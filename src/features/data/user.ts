@@ -36,23 +36,16 @@ export const user: User = {
     "AWS",
   ],
   email: "mayurshelke.dev@gmail.com", // base64 encoded
-  website: "https://mayurshelke.vercel.app",
+  website: "https://mayurshelke.dev",
   socials: {
     github: "https://github.com/Smayur0",
     linkedin: "https://linkedin.com/in/Smayur0",
     twitter: "https://x.com/Smayur0",
   },
   jobTitle: "Frontend Developer",
-  jobs: [
-    {
-      title: "Associate Software Engineer",
-      company: "Quinite",
-    },
-    {
-      title: "Software Developer",
-      company: "iConnect",
-    },
-  ],
+  // Shown on /about and in the structured data. Empty hides the section.
+  // e.g. { degree: "…", institution: "…", location: "…", years: "2018 – 2022" }
+  education: [],
   about: `Full Stack Developer with 3+ years of professional experience building and shipping web applications. I specialize in React, Next.js, TypeScript, and Node.js — from crafting pixel-perfect interfaces to designing robust backend systems with REST APIs, MongoDB, and MySQL. I’ve contributed to open-source projects, led UI revamps, and deployed production applications on AWS and Vercel. I care deeply about clean code, performance, and building products that solve real problems.`,
 
   namePronunciationUrl: "",

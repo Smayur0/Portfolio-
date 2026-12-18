@@ -32,9 +32,9 @@ const ProjectCard: React.FC<Project> = ({
           </h3>
           <span className="border-border text-muted-foreground inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs">
             <span
-              className={`size-1.5 rounded-full ${isDeployed ? "bg-green-500" : "bg-amber-500"}`}
+              className={`size-1.5 rounded-full ${isDeployed ? "bg-green-500" : "bg-blue-500"}`}
             />
-            {isDeployed ? "Live" : "In progress"}
+            {isDeployed ? "Live" : "Finished"}
           </span>
         </div>
 
@@ -44,7 +44,7 @@ const ProjectCard: React.FC<Project> = ({
 
         <SkillsIcons icons={technologies} />
 
-        <div className="mt-auto flex gap-5 pt-2 text-sm font-medium">
+        <div className="mt-auto flex gap-5 pt-2 text-sm font-medium empty:hidden">
           {isDeployed && deployedUrl && (
             <a
               href={deployedUrl}
