@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import GithubChart from "./compo/github-chart";
 import SectionHeader from "../../../registry/section-header";
 import { user } from "@/features/data/user";
@@ -35,7 +37,12 @@ const AboutSection = () => {
               {user.about}
             </p>
           </div>
-
+          <Link
+            href="/about"
+            className="text-primary inline-flex min-h-10 w-fit items-center gap-1 text-sm font-medium hover:underline"
+          >
+            More about {user.userName} <ArrowRight className="size-4" />
+          </Link>
         </div>
       </div>
 

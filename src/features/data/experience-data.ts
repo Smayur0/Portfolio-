@@ -59,7 +59,7 @@ export const experiences: Experience[] = [
     ],
   },
   {
-    title: "Associate Software Engineer",
+    title: "Associate Software Engineer (Intern)",
     company: "Quinite",
     companyImage: "/Quinite-Logo-Black.svg",
     location: "Remote",

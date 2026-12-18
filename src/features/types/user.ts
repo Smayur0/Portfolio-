@@ -32,10 +32,13 @@ export type User = {
     twitter: string;
   };
   jobTitle?: string;
-  /** Work history entries */
-  jobs: {
-    title: string;
-    company: string;
+  /** Education entries, most recent first. Work history lives in experience-data.ts */
+  education: {
+    degree: string;
+    institution: string;
+    location?: string;
+    /** e.g. "2018 – 2022" */
+    years?: string;
   }[];
   /** Rich about section; supports Markdown */
   about: string;
