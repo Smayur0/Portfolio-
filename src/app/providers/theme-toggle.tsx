@@ -3,8 +3,9 @@
 import React, { useEffect } from "react";
 import { MoonIcon, SunIcon } from "../../features/data/icons";
 import { useTheme } from "next-themes";
+import { cn } from "@/features/utills/utils";
 
-const ModeToggle = () => {
+const ModeToggle = ({ className }: { className?: string }) => {
   const { theme, setTheme } = useTheme();
   const [systemTheme, setSystemTheme] = React.useState<"light" | "dark">(
     "light",
@@ -62,7 +63,12 @@ const ModeToggle = () => {
 
   return (
     <button
-      className="flex size-8 cursor-pointer items-center justify-center rounded-md border border-neutral-200 dark:border-neutral-800"
+      type="button"
+      aria-label="Toggle theme"
+      className={cn(
+        "flex size-8 cursor-pointer items-center justify-center rounded-md border border-neutral-200 dark:border-neutral-800",
+        className,
+      )}
       onClick={SWITCH_THEME}
     >
       <SunIcon className="inset-0 m-auto size-4 shrink-0 transition-all duration-300 dark:hidden" />

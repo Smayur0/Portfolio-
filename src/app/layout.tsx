@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { SITE_INFO } from "@/features/data/site";
+import { searchItems } from "@/features/data/search-items";
 import { user } from "@/features/data/user";
 import { Geist, Space_Grotesk } from "next/font/google";
 import "./globals.css";
@@ -96,7 +97,7 @@ export default function RootLayout({
     >
       <body className="antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <Header />
+          <Header searchItems={searchItems} />
           <div className="mx-auto min-h-screen max-w-5xl px-4 pb-28 sm:px-6 md:pb-0">
             <main>{children}</main>
             <Footer />
