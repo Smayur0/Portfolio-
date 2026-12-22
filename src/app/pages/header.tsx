@@ -17,7 +17,9 @@ const Header = ({ searchItems }: { searchItems: SearchItem[] }) => {
   const isHome = pathname === "/";
 
   const isActive = (option: OPTIONS) =>
-    isHome ? active === option.value : pathname === option.href;
+    isHome
+      ? active === option.value
+      : pathname === option.href || pathname.startsWith(`${option.href}/`);
 
   return (
     <header className="border-border bg-background/80 sticky top-0 z-50 w-full border-b backdrop-blur-md md:border-transparent">

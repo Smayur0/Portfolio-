@@ -13,4 +13,6 @@ export type Project = {
   technologies: string[];
   /** true shows "Live" with the site link; false shows "Finished" */
   isDeployed: boolean;
+  /** Still being built: shows "In progress" instead of Live/Finished */
+  inProgress?: boolean;
 };

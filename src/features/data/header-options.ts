@@ -11,6 +11,6 @@ export const options: OPTIONS[] = [
   { label: "Work", value: "experience", href: "/#experience" },
   { label: "Skills", value: "tech-stack", href: "/#tech-stack" },
   { label: "Projects", value: "projects", href: "/#projects" },
-  { label: "Blogs", value: "blogs", href: "/#blogs" },
+  { label: "Blogs", value: "blogs", href: "/blog" },
   { label: "About", value: "about", href: "/about" },
 ];

@@ -17,7 +17,7 @@ const BlogCard: React.FC<Blog> = ({
   return (
     <Link
       href={`/blog/${slug}`}
-      className="border-border bg-card group flex flex-col overflow-hidden rounded-xl border transition-all duration-300 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5"
+      className="border-border bg-card group hover:border-primary/40 hover:shadow-primary/5 flex flex-col overflow-hidden rounded-xl border transition-all duration-300 hover:shadow-lg"
     >
       {/* Blog Image */}
       <div className="relative h-44 w-full overflow-hidden sm:h-48 md:h-52">
@@ -45,14 +45,16 @@ const BlogCard: React.FC<Blog> = ({
 
         {/* Title */}
         <div className="mb-1.5 flex items-start justify-between gap-2">
-          <h3 className="text-foreground text-base font-semibold leading-snug sm:text-lg">
+          <h3 className="text-foreground text-base leading-snug font-semibold sm:text-lg">
             {title}
           </h3>
           <ArrowUpRight className="text-primary mt-0.5 size-4 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
         </div>
 
         {/* Subtitle */}
-        <p className="text-foreground/70 mb-2 text-sm font-medium">{subtitle}</p>
+        <p className="text-foreground/70 mb-2 text-sm font-medium">
+          {subtitle}
+        </p>
 
         {/* Description */}
         <p className="text-muted-foreground mb-4 line-clamp-2 text-sm leading-relaxed">

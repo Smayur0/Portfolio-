@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Calendar, Clock } from "lucide-react";
-import { blogs } from "@/features/data/blogs-data";
+import { ArrowLeft, ArrowUpRight, Calendar, Clock } from "lucide-react";
+import { blogs, blogsByDate } from "@/features/data/blogs-data";
+import BlogList from "../../pages/blogs/compo/blog-list";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import type { Metadata } from "next";
@@ -54,6 +55,33 @@ export async function generateMetadata({
   };
 }
 
+/**
+ * Renders inline markup inside a paragraph: `**bold**` and `<u>key term</u>`.
+ * Anything else stays plain text (no HTML is injected).
+ */
+function renderInline(text: string) {
+  return text.split(/(\*\*[^*]+\*\*|<u>.+?<\/u>)/g).map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return (
+        <strong key={i} className="text-foreground font-semibold">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith("<u>") && part.endsWith("</u>")) {
+      return (
+        <span
+          key={i}
+          className="text-foreground decoration-primary/50 font-medium underline decoration-2 underline-offset-4"
+        >
+          {part.slice(3, -4)}
+        </span>
+      );
+    }
+    return part;
+  });
+}
+
 function toIsoDate(value: string) {
   const date = new Date(value);
   return isNaN(date.getTime()) ? undefined : date.toISOString();
@@ -71,14 +99,19 @@ export default async function BlogPage({
     notFound();
   }
 
+  const moreBlogs = blogsByDate.filter((b) => b.slug !== blog.slug).slice(0, 2);
+
   const articleData = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: blog.title,
     description: blog.description,
-    image: blog.image,
+    image: blog.image.startsWith("/")
+      ? `${SITE_INFO.url}${blog.image}`
+      : blog.image,
     datePublished: toIsoDate(blog.date),
     keywords: blog.tags.join(", "),
+    citation: blog.references?.map((ref) => ref.url),
     url: `${SITE_INFO.url}/blog/${blog.slug}`,
     mainEntityOfPage: `${SITE_INFO.url}/blog/${blog.slug}`,
     author: {
@@ -94,19 +127,20 @@ export default async function BlogPage({
       <JsonLd data={articleData} />
       {/* Back Button */}
       <Link
-        href="/#blogs"
+        href="/blog"
         className="text-muted-foreground hover:text-foreground mb-6 inline-flex items-center gap-1.5 text-sm transition-colors"
       >
         <ArrowLeft className="size-4" />
-        Back to blogs
+        Back to blog
       </Link>
 
       {/* Cover Image */}
-      <div className="relative mb-6 h-56 w-full overflow-hidden rounded-lg sm:h-64 md:h-72 lg:h-80">
+      <div className="bg-muted relative mb-6 aspect-[40/21] w-full overflow-hidden rounded-lg">
         <Image
           src={blog.image}
           alt={blog.title}
           fill
+          sizes="(min-width: 768px) 768px, 100vw"
           className="object-cover"
           priority
         />
@@ -122,7 +156,7 @@ export default async function BlogPage({
       </div>
 
       {/* Title */}
-      <h1 className="text-foreground mb-2 text-2xl font-bold leading-tight sm:text-3xl md:text-4xl">
+      <h1 className="text-foreground mb-2 text-2xl leading-tight font-bold sm:text-3xl md:text-4xl">
         {blog.title}
       </h1>
 
@@ -164,21 +198,61 @@ export default async function BlogPage({
               key={index}
               className="text-foreground/85 text-sm leading-relaxed sm:text-base sm:leading-7"
             >
-              {paragraph}
+              {renderInline(paragraph)}
             </p>
           );
         })}
       </div>
 
+      {blog.references && blog.references.length > 0 && (
+        <section aria-labelledby="references" className="mt-10">
+          <h2
+            id="references"
+            className="text-foreground mb-4 text-xl font-bold sm:text-2xl"
+          >
+            References
+          </h2>
+          <ul className="space-y-3">
+            {blog.references.map((ref) => (
+              <li key={ref.url}>
+                <a
+                  href={ref.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group text-primary inline-flex items-center gap-1 font-medium hover:underline"
+                >
+                  {ref.title}
+                  <ArrowUpRight className="size-4 shrink-0" />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                {ref.description && (
+                  <p className="text-muted-foreground text-sm">
+                    {ref.description}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <Separator className="my-8" />
 
-      {/* Footer */}
+      {moreBlogs.length > 0 && (
+        <nav aria-label="More articles" className="mb-8">
+          <h2 className="font-display text-muted-foreground mb-4 text-sm font-semibold tracking-[0.12em] uppercase">
+            More articles
+          </h2>
+          <BlogList blogs={moreBlogs} />
+        </nav>
+      )}
+
       <Link
-        href="/#blogs"
+        href="/blog"
         className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm transition-colors"
       >
         <ArrowLeft className="size-4" />
-        Back to all blogs
+        All articles
       </Link>
     </article>
   );

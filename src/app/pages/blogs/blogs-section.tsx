@@ -1,32 +1,24 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { blogs } from "@/features/data/blogs-data";
+import { ArrowRight } from "lucide-react";
+import { blogsByDate } from "@/features/data/blogs-data";
 import SectionHeader from "@/registry/section-header";
+import BlogList from "./compo/blog-list";
+
+const LATEST_COUNT = 3;
 
 const BlogsSection = () => {
-  if (blogs.length === 0) return null;
+  if (blogsByDate.length === 0) return null;
 
   return (
     <section id="blogs" className="border-border border-t py-14 md:py-20">
       <SectionHeader label="Writing" title="Notes on things I’ve learned" />
-      <ul className="divide-border border-border divide-y border-y">
-        {blogs.map((blog) => (
-          <li key={blog.slug}>
-            <Link
-              href={`/blog/${blog.slug}`}
-              className="group flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-            >
-              <span className="text-foreground group-hover:text-primary flex items-start gap-2 text-base font-medium transition-colors sm:text-lg">
-                {blog.title}
-                <ArrowUpRight className="mt-1 size-4 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
-              </span>
-              <span className="text-muted-foreground shrink-0 text-sm">
-                {blog.date} · {blog.readTime}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <BlogList blogs={blogsByDate.slice(0, LATEST_COUNT)} />
+      <Link
+        href="/blog"
+        className="text-primary mt-6 inline-flex min-h-10 w-fit items-center gap-1 text-sm font-medium hover:underline"
+      >
+        View all articles <ArrowRight className="size-4" />
+      </Link>
     </section>
   );
 };

@@ -4,8 +4,8 @@ export const projects: Project[] = [
   {
     title: "_space",
     description:
-      "A personal space where you can manage your everyday life in one place — track expenses, write down notes, and keep an eye on upcoming events and daily habits. Built with Next.js as an installable PWA, it works on any device and is designed for quick, distraction-free daily use.",
-    image: "/projects/PersonalTracker.svg",
+      "A personal space to manage your everyday life in one place — track expenses, notes, upcoming events and daily habits, with AI-powered insights that summarise your spending and habit trends each week. Built with Next.js as an installable PWA, it works on any device and is designed for quick, distraction-free daily use.",
+    image: "/projects/space-cover.png",
     deployedUrl: "https://personal-tracker-eight-virid.vercel.app/",
     technologies: [
       "Nextjs",
@@ -16,6 +16,15 @@ export const projects: Project[] = [
       "JavaScript",
     ],
     isDeployed: true,
+  },
+  {
+    title: "Personal Assistant",
+    description:
+      "An AI-powered personal assistant that helps with everyday tasks — answering questions, setting reminders, and keeping notes and schedules organised through simple, natural conversation.",
+    image: "/projects/PersonalAssistant.png",
+    technologies: [],
+    isDeployed: false,
+    inProgress: true,
   },
   {
     title: "DevTinder",
@@ -39,14 +48,6 @@ export const projects: Project[] = [
       "A comprehensive e-commerce solution with advanced features including product catalog management, secure payment processing, order tracking, and customer reviews. Built with scalability and performance in mind to handle high traffic volumes.",
     image: "/projects/Ecom-1.png",
     technologies: ["React", "Nextjs", "TypeScript", "Nodejs", "MySQL", "AWS"],
-    isDeployed: false,
-  },
-  {
-    title: "Jira",
-    description:
-      "A feature-rich project management application inspired by Jira, enabling teams to plan, track, and release software efficiently. Includes sprint planning, issue tracking, kanban boards, and comprehensive reporting features for agile development workflows.",
-    image: "/projects/Jira-2.png",
-    technologies: ["React", "Nextjs", "TypeScript", "Nodejs", "MongoDB"],
     isDeployed: false,
   },
 ];
