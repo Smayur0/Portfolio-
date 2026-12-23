@@ -2,7 +2,7 @@ import { Blog } from "../types/blog";
 
 export const blogs: Blog[] = [
   {
-    slug: "how-ai-actually-works-a-short-story",
+    slug: "how-ai-actually-works",
     title: "How AI Actually Works: From Raw Text to Thinking Machines",
     subtitle:
       "From a simple text prompt to intelligent responses — understanding the technology behind modern AI.",

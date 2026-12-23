@@ -9,6 +9,15 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/blog/how-ai-actually-works-a-short-story",
+        destination: "/blog/how-ai-actually-works",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
